@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sunil Kumar – API Portfolio</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9fafc; margin: 20px; }
+    h1 { text-align: center; }
+    .card {
+      background: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 15px;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s forwards;
+    }
+    .card h2 { margin-top: 0; }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Sunil Kumar – API Portfolio</h1>
+
+  <div id="profile"></div>
+  <div id="skills"></div>
+  <div id="projects"></div>
+
+  <script>
+    // Load Profile
+    async function loadProfile() {
+      let data = await fetch("/api/profile/").then(r => r.json());
+      let p = data[0];
+      document.getElementById("profile").innerHTML = `
+        <div class="card">
+          <h2>Profile</h2>
+          <p><b>Name:</b> ${p.name}</p>
+          <p><b>Email:</b> ${p.email}</p>
+          <p><b>Summary:</b> ${p.summary}</p>
+          <p><b>GitHub:</b> <a href="${p.github}" target="_blank">${p.github}</a></p>
+          <p><b>LinkedIn:</b> <a href="${p.linkedin}" target="_blank">${p.linkedin}</a></p>
+        </div>`;
+    }
+
+    // Load Skills
+    async function loadSkills() {
+      let skills = await fetch("/api/skills/").then(r => r.json());
+      let html = `<div class="card"><h2>Skills</h2><ul>`;
+      skills.forEach(s => html += `<li>${s.name} (Level: ${s.level}, ${s.category})</li>`);
+      html += `</ul></div>`;
+      document.getElementById("skills").innerHTML = html;
+    }
+
+    // Load Projects
+    async function loadProjects() {
+      let projects = await fetch("/api/projects/").then(r => r.json());
+      let html = `<div class="card"><h2>Projects</h2>`;
+      projects.forEach((p,i) => {
+        html += `
+          <div style="animation-delay:${i*0.2}s" class="card">
+            <h3>${p.title} (${p.year})</h3>
+            <p>${p.description}</p>
+            <p><b>Tech:</b> ${p.tech_stack.join(", ")}</p>
+          </div>`;
+      });
+      html += `</div>`;
+      document.getElementById("projects").innerHTML = html;
+    }
+
+    
+
+    // Run all loaders
+    loadProfile();
+    loadSkills();
+    loadProjects();
+  </script>
+</body>
+</html>

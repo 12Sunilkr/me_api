@@ -1,0 +1,46 @@
+[
+  {
+    "model": "api.profile",
+    "pk": 1,
+    "fields": {
+      "name": "Sunil Kumar",
+      "email": "sunilmehtu@gmail.com",
+      "summary": "Technical Associate with experience in Python/Django, WordPress, SEO, and automation.",
+      "github": "https://github.com/12Sunilkr",
+      "linkedin": "https://www.linkedin.com/in/sunil-kumar-8aa23422a/",
+      "portfolio": ""
+    }
+  },
+  {
+    "model": "api.skill",
+    "pk": 1,
+    "fields": { "name": "Python", "level": 4, "category": "Language" }
+  },
+  {
+    "model": "api.skill",
+    "pk": 2,
+    "fields": { "name": "Django", "level": 4, "category": "Framework" }
+  },
+  {
+    "model": "api.project",
+    "pk": 1,
+    "fields": {
+      "title": "ProDeveloper ChatBot",
+      "year": 2023,
+      "description": "Chatbot with Django + NLP, responsive UI, backend query handling.",
+      "tech_stack": ["Django", "NLP", "HTML", "CSS"],
+      "links": []
+    }
+  },
+  {
+    "model": "api.project",
+    "pk": 2,
+    "fields": {
+      "title": "E-commerce Shoes Store",
+      "year": 2022,
+      "description": "Shoes store using Django + Bootstrap + SQLite with cart and checkout.",
+      "tech_stack": ["Django", "Bootstrap", "SQLite"],
+      "links": []
+    }
+  }
+]
